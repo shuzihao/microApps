@@ -1,0 +1,20 @@
+{
+  "systemTitle": "测试平台",
+  "api": {
+    "_description1": "------------- 业务相关配置",
+    "businessApi": "https://www.xtxk.top:7080",
+    "rtcUrl": "wss://www.xtxk.top:7080"
+  },
+  "iceServers": [
+    {
+      "urls": "turn:114.55.149.239:3478?transport=udp",
+      "username": "xtxk",
+      "credential": "whxtxk@123"
+    },
+    {
+      "urls": "turn:114.55.149.239:3478?transport=tcp",
+      "username": "xtxk",
+      "credential": "whxtxk@123"
+    }
+  ]
+}

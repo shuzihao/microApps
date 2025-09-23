@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import nProgress from 'nprogress';
 import { loading } from '@/utils/loading';
+import { Session } from '@/utils/storage';
 
 const routes = [
   {
@@ -12,7 +13,7 @@ const routes = [
     path: '/:pathMatch(.*)*',
     name: 'Layout',
     component: () => import('../layouts/index.vue'),
-    // redirect: { name: 'Home' },
+    // redirect: '/home',
     children: [
       {
         path: 'home',
@@ -34,6 +35,7 @@ const router = createRouter({
 });
 
 router.beforeEach((to, from, next) => {
+  const userInfo = Session.get('user-info');
   // if (window.__POWERED_BY_QIANKUN__) {
   //   console.log('子应用路由触发', to, from);
   // } else {
@@ -45,9 +47,10 @@ router.beforeEach((to, from, next) => {
     loading.show();
     globalThis.existLoading = true;
   }
-  // if(to.name !== 'Login' && !userInfo) next({name: 'Login'});
-  // else if (to.name === 'Login' && userInfo) next({name: ''});
-  next();
+  if (to.name !== 'Login' && !userInfo) next({ name: 'Login' });
+  else if (to.name === 'Login' && userInfo) next({ name: 'Home' });
+  else if (to.path === '/') next({ name: 'Home' });
+  else next();
 });
 
 router.afterEach(() => {

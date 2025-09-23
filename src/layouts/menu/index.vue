@@ -1,24 +1,28 @@
 <template>
   <el-menu :default-active="activeMenu" class="hy-menu" mode="horizontal" unique-opened>
     <template v-for="item in menuData">
-      <el-sub-menu v-if="item.children" :index="item.value" :key="item.value">
-        <template #title>
+      <template v-if="item.children">
+        <el-sub-menu :index="item.value" :key="item.value">
+          <template #title>
+            <el-icon v-if="item.icon"><component :is="item.icon" /></el-icon>
+            <span>{{ item.label }}</span>
+          </template>
+          <el-menu-item
+            v-for="child in item.children"
+            :index="child.value"
+            :key="child.value"
+            @click="pageChange(item.path)"
+          >
+            <span>{{ child.label }}</span>
+          </el-menu-item>
+        </el-sub-menu>
+      </template>
+      <template v-else>
+        <el-menu-item :index="item.value" :key="item.value" @click="pageChange(item.path)">
           <el-icon v-if="item.icon"><component :is="item.icon" /></el-icon>
           <span>{{ item.label }}</span>
-        </template>
-        <el-menu-item
-          v-for="child in item.children"
-          :index="child.value"
-          :key="child.value"
-          @click="pageChange(item.path)"
-        >
-          <span>{{ child.label }}</span>
         </el-menu-item>
-      </el-sub-menu>
-      <el-menu-item v-else :index="item.value" @click="pageChange(item.path)">
-        <el-icon v-if="item.icon"><component :is="item.icon" /></el-icon>
-        <span>{{ item.label }}</span>
-      </el-menu-item>
+      </template>
     </template>
   </el-menu>
 </template>
@@ -63,5 +67,6 @@
 <style scoped>
   .hy-menu {
     border-bottom: none;
+    height: calc(var(--el-menu-horizontal-height) - 1px);
   }
 </style>
