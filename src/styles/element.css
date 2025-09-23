@@ -1,0 +1,27 @@
+:root {
+  --el-menu-horizontal-height: theme('height.14');
+  --el-font-size-extra-large: theme('fontSize.lg');
+  --el-font-size-medium: theme('fontSize.base');
+  --el-font-size-base: theme('fontSize.sm');
+  --el-font-size-small: theme('fontSize.xs');
+  --el-font-size-extra-small: theme('fontSize.xs');
+  --el-font-line-height-primary: theme('lineHeight.6');
+  --el-border-radius-base: theme('borderRadius.sm');
+  --el-border-radius-small: theme('borderRadius.xs');
+  --el-border-radius-round: theme('spacing.5');
+  --el-component-size-large: theme('spacing.10');
+  --el-component-size: theme('spacing.8');
+  --el-component-size-small: theme('spacing.6');
+  --el-menu-item-height: theme('height.14');
+  --el-menu-horizontal-sub-item-height: theme('height.9');
+  --el-menu-base-level-padding: theme('spacing.5');
+  --el-menu-level-padding: theme('spacing.5');
+  --el-menu-icon-width: theme('spacing.6');
+  --el-loading-spinner-size: theme('spacing.10');
+  --el-loading-fullscreen-spinner-size: theme('spacing.12');
+}
+
+.el-header {
+  --el-header-padding: 0 theme('spacing.4');
+  --el-header-height: theme('height.14');
+}

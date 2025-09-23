@@ -1,3 +1,1 @@
-<template>
-  <div>home</div>
-</template>
+<template><div>哥哥哥哥</div></template>

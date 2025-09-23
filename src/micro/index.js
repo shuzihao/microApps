@@ -37,6 +37,5 @@ addGlobalUncaughtErrorHandler((event) => {
     console.error('微应用加载失败，请检查应用是否可运行');
   }
 });
-
 // 导出 qiankun 的启动函数
 export default start;

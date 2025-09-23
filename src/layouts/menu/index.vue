@@ -1,13 +1,5 @@
 <template>
-  <el-menu
-    :default-active="activeMenu"
-    class="el-menu-vertical-demo"
-    style="height: 100%"
-    background-color="#545c64"
-    text-color="#fff"
-    active-text-color="#ffd04b"
-    unique-opened
-  >
+  <el-menu :default-active="activeMenu" class="hy-menu" mode="horizontal" unique-opened>
     <template v-for="item in menuData">
       <el-sub-menu v-if="item.children" :index="item.value" :key="item.value">
         <template #title>
@@ -69,8 +61,7 @@
 </script>
 
 <style scoped>
-  .el-menu-vertical-demo {
-    height: 100%;
-    border-right: none;
+  .hy-menu {
+    border-bottom: none;
   }
 </style>
