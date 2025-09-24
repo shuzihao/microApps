@@ -10,7 +10,7 @@ const routes = [
     component: () => import('../views/login/index.vue'),
   },
   {
-    path: '/:pathMatch(.*)*',
+    path: '/:pathMatch(.*)',
     name: 'Layout',
     component: () => import('../layouts/index.vue'),
     // redirect: '/home',

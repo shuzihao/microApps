@@ -157,7 +157,7 @@ function createAxios(baseURL, axiosConfig, options = {}, loading = {}, headers =
       return Promise.reject(error); // 错误继续返回给到具体页面
     }
   );
-  return options.reductDataFormat ? Axios(axiosConfig) : Axios(axiosConfig);
+  return options.reductDataFormat ? to(Axios(axiosConfig)) : to(Axios(axiosConfig));
   // return Axios;
 }
 
@@ -294,4 +294,12 @@ export function requestPayload(method, data) {
       data: data,
     };
   }
+}
+
+export function to(promise) {
+  return promise
+    .then((data) => {
+      return [null, data];
+    })
+    .catch((err) => [err, undefined]);
 }

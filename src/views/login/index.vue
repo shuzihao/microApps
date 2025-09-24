@@ -1,7 +1,16 @@
 <template>
-  <div class="login-container">
-    <el-form class="login-form" :model="form" :rules="rules" ref="loginForm" label-width="60px">
-      <h2>登录</h2>
+  <div
+    class="flex-center flex size-full items-center justify-center bg-[url(@/assets/login/login_bg.png)] bg-cover bg-center"
+  >
+    <el-form
+      class="flex w-1/4 min-w-xs flex-col gap-4 rounded-lg bg-white px-6 py-4 shadow-xl/20"
+      :model="form"
+      :rules="rules"
+      ref="loginForm"
+      label-width="4rem"
+      @keyup.capture.enter="onSubmit"
+    >
+      <h2 class="text-center font-bold">登 录</h2>
       <el-form-item label="账号" prop="userName">
         <el-input v-model="form.userName" placeholder="请输入账号" />
       </el-form-item>
@@ -16,7 +25,7 @@
           type="primary"
           @click="onSubmit"
           :loading="loading"
-          class="login-btn"
+          class="text-base"
           style="width: 100%"
         >
           登录
@@ -27,11 +36,11 @@
 </template>
 
 <script setup>
-  import { reactive, ref } from 'vue';
+  import { onMounted, reactive, ref, useTemplateRef } from 'vue';
   import { useRouter } from 'vue-router';
   import { checkLoginStatus, login, getUserInfo } from '@/api/login';
   import { ElMessageBox } from 'element-plus';
-  import { Session } from '@/utils/storage';
+  import { Session, Local } from '@/utils/storage';
 
   const router = useRouter();
 
@@ -74,18 +83,27 @@
     ],
   });
 
-  const loginForm = ref(null);
+  const formRef = useTemplateRef('loginForm');
+
+  onMounted(() => {
+    const loginInfo = Local.get('login-info');
+    if (loginInfo) {
+      form.value.userName = loginInfo.userName;
+      form.value.password = loginInfo.password;
+      form.value.remember = true;
+    }
+  });
 
   const onSubmit = () => {
-    loginForm.value.validate(async (valid) => {
+    formRef.value.validate(async (valid) => {
       if (valid) {
-        try {
-          loading.value = true;
-          const { data: beLogin } = await checkLoginStatus(form.value);
-          beLogin ? takeOverLogin() : handleLogin();
-        } catch (e) {
+        loading.value = true;
+        const [error, { data: beLogin }] = await checkLoginStatus(form.value);
+        if (error) {
           loading.value = false;
+          return;
         }
+        beLogin ? takeOverLogin() : handleLogin();
       }
     });
   };
@@ -108,41 +126,16 @@
 
   // 登录
   const handleLogin = async () => {
-    try {
-      const { data: loginData } = await login(form.value);
-      const { data: userInfo } = await getUserInfo(loginData.token);
-      Session.set('user-info', { ...userInfo, token: loginData.token });
-      router.push({ name: 'Home' });
-    } catch (error) {
-      loading.value = false;
+    const [loginError, { data: loginData }] = await login(form.value);
+    loading.value = false;
+    if (loginError) return;
+    if (form.value.remember) {
+      Local.set('login-info', { userName: form.value.userName, password: form.value.password });
+    } else {
+      Local.remove('login-info');
     }
+    const [error, { data: userInfo }] = await getUserInfo(loginData.token);
+    Session.set('user-info', { ...userInfo, token: loginData.token });
+    router.push({ name: 'Home' });
   };
 </script>
-
-<style scoped>
-  .login-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    background: #f5f6fa;
-  }
-  .login-form {
-    background: #fff;
-    padding: 32px 24px;
-    border-radius: 8px;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-    min-width: 320px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-  .login-form h2 {
-    text-align: center;
-    margin-bottom: 12px;
-  }
-  .login-btn {
-    padding: 8px 0;
-    font-size: 16px;
-  }
-</style>

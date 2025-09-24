@@ -1,3 +1,11 @@
+import { Session } from '@/utils/storage';
+
+const getUser = () => {
+  return {
+    ...Session.get('user-info'),
+  };
+};
+
 /**
  * name: 微应用名称 - 具有唯一性
  * entry: 微应用入口 - 通过该地址加载微应用
@@ -5,14 +13,22 @@
  * activeRule: 微应用触发的路由规则 - 触发路由规则后将加载该微应用
  */
 const apps = [
+  // {
+  //   name: 'vue3-vite-app',
+  //   entry: '//localhost:7101',
+  //   container: '#frame',
+  //   activeRule: '/vue',
+  //   props: {
+  //     userInfo: getUser(),
+  //   },
+  // },
   {
-    name: 'vue3-vite-app',
-    entry: '//localhost:7101',
+    name: 'police-app',
+    entry: 'https://localhost:8002',
     container: '#frame',
-    activeRule: '/vue',
+    activeRule: '/police',
     props: {
-      routerBase: '/vue',
-      token: 'szh-test',
+      userInfo: getUser(),
     },
   },
 ];

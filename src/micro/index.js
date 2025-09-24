@@ -14,7 +14,7 @@ registerMicroApps(apps, {
   beforeLoad: (app) => {
     // 加载微应用前，加载进度条
     NProgress.start();
-    console.log('before load', app.name);
+    console.log('before load', app);
     return Promise.resolve();
   },
   // qiankun 生命周期钩子 - 微应用挂载后

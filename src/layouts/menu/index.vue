@@ -55,6 +55,12 @@
       value: 'vue',
       path: '/vue',
     },
+    {
+      icon: MenuIcon,
+      label: '警保联动',
+      value: 'police',
+      path: '/police',
+    },
   ];
 
   const activeMenu = ref(menuData.find((item) => item.path === route.path)?.value || '');

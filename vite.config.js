@@ -25,4 +25,6 @@ export default defineConfig({
       targets: ['defaults', 'not IE 11'],
     }),
   ],
+  // 静态资源处理
+  assetsInclude: ['**/*.jpg', '**/*.png', '**/*.svg', '**/*.gif'],
 });

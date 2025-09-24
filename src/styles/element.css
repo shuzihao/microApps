@@ -1,51 +1,137 @@
 :root {
-  --el-menu-horizontal-height: theme('height.14');
-  --el-font-size-extra-large: theme('fontSize.lg');
-  --el-font-size-large: theme('fontSize.lg');
-  --el-font-size-medium: theme('fontSize.base');
-  --el-font-size-base: theme('fontSize.sm');
-  --el-font-size-small: theme('fontSize.xs');
-  --el-font-size-extra-small: theme('fontSize.xs');
-  --el-font-line-height-primary: theme('lineHeight.6');
-  --el-border-radius-base: theme('borderRadius.sm');
-  --el-border-radius-small: theme('borderRadius.xs');
-  --el-border-radius-round: theme('spacing.5');
-  --el-component-size-large: theme('spacing.10');
-  --el-component-size: theme('spacing.8');
-  --el-component-size-small: theme('spacing.6');
-  --el-menu-item-height: theme('height.14');
-  --el-menu-horizontal-sub-item-height: theme('height.9');
-  --el-menu-base-level-padding: theme('spacing.5');
-  --el-menu-level-padding: theme('spacing.5');
-  --el-menu-icon-width: theme('spacing.6');
-  --el-loading-spinner-size: theme('spacing.10');
-  --el-loading-fullscreen-spinner-size: theme('spacing.12');
+  --el-menu-horizontal-height: calc(var(--spacing) * 14);
+  --el-font-size-extra-large: var(--text-lg);
+  --el-font-size-large: var(--text-lg);
+  --el-font-size-medium: var(--text-base);
+  --el-font-size-base: var(--text-sm);
+  --el-font-size-small: var(--text-xs);
+  --el-font-size-extra-small: var(--text-xs);
+  --el-font-line-height-primary: calc(var(--spacing) * 6);
+  --el-border-radius-base: var(--spacing);
+  --el-border-radius-small: calc(var(--spacing) / 2);
+  --el-border-radius-round: calc(var(--spacing) * 5);
+  --el-component-size-large: calc(var(--spacing) * 10);
+  --el-component-size: calc(var(--spacing) * 8);
+  --el-component-size-small: calc(var(--spacing) * 6);
+  --el-menu-item-height: calc(var(--spacing) * 14);
+  --el-menu-horizontal-sub-item-height: calc(var(--spacing) * 9);
+  --el-menu-base-level-padding: calc(var(--spacing) * 5);
+  --el-menu-level-padding: calc(var(--spacing) * 5);
+  --el-menu-icon-width: calc(var(--spacing) * 6);
+  --el-loading-spinner-size: calc(var(--spacing) * 10);
+  --el-loading-fullscreen-spinner-size: calc(var(--spacing) * 12);
+  --el-message-close-size: var(--el-font0size-medium);
 }
 
 .el-header {
-  --el-header-padding: 0 theme('spacing.4');
-  --el-header-height: theme('height.14');
+  --el-header-padding: 0 calc(var(--spacing) * 4);
+  --el-header-height: calc(var(--spacing) * 14);
 }
 
 .el-message-box {
-  --el-messagebox-width: theme('width.96');
-  --el-messagebox-error-font-size: theme('fontSize.xs');
-  --el-messagebox-padding-primary: theme('fontSize.xs');
+  --el-messagebox-width: calc(var(--spacing) * 96);
+  --el-messagebox-error-font-size: var(--el-font-size-small);
+  --el-messagebox-padding-primary: var(--el-font-size-small);
+  --el-messagebox-border-radius: var(--spacing);
+}
+
+.el-message-box__headerbtn {
+  height: calc(var(--spacing) * 10);
+  width: calc(var(--spacing) * 10);
+}
+
+.el-message-box__container {
+  gap: calc(var(--spacing) * 3);
+}
+
+.el-message-box__status {
+  font-size: calc(var(--spacing) * 6);
 }
 
 .el-avatar {
-  --el-avatar-size: theme('spacing.10');
+  --el-avatar-size: calc(var(--spacing) * 10);
   --el-avatar-text-size: var(--el-font-size-base);
   --el-avatar-icon-size: var(--el-font-size-large);
-  --el-avatar-size-large: theme('spacing.14');
-  --el-avatar-size-small: theme('spacing.6');
-  --el-avatar-size: theme('spacing.10');
+  --el-avatar-size-large: calc(var(--spacing) * 14);
+  --el-avatar-size-small: calc(var(--spacing) * 6);
+  --el-avatar-size: calc(var(--spacing) * 10);
 }
 
 .el-avatar--small {
-  --el-avatar-size: theme('spacing.6');
+  --el-avatar-size: calc(var(--spacing) * 6);
 }
 
 .el-avatar--large {
-  --el-avatar-size: theme('spacing.14');
+  --el-avatar-size: calc(var(--spacing) * 14);
+}
+
+.el-form {
+  --el-form-inline-content-width: calc(var(--spacing) * 55);
+}
+
+.el-form-item {
+  --font-size: var(--el-font-size-base);
+  margin-bottom: calc(var(--spacing) * 3);
+}
+
+.el-form-item__label {
+  height: calc(var(--spacing) * 8);
+  line-height: calc(var(--spacing) * 8);
+  padding: 0 calc(var(--spacing) * 3) 0 0;
+}
+
+.el-form-item__content {
+  line-height: calc(var(--spacing) * 8);
+}
+
+.el-input {
+  --el-input-inner-height: calc(
+    var(--el-input-height, calc(var(--spacing) * 8)) - calc(var(--spacing) / 2)
+  );
+}
+
+.el-input__wrapper {
+  padding: 1px calc(var(--spacing) * 3);
+}
+
+.el-checkbox {
+  --el-checkbox-height: calc(var(--spacing) * 8);
+  --el-checkbox-font-size: var(--el-font-size-base);
+  --el-checkbox-input-height: calc(var(--spacing) * 3.5);
+  --el-checkbox-input-width: calc(var(--spacing) * 3.5);
+}
+
+.el-checkbox__inner:after {
+  height: calc(var(--spacing) * 2);
+  width: var(--spacing);
+}
+
+.el-checkbox__label {
+  padding-left: calc(var(--spacing) * 2);
+}
+
+.el-button + .el-button {
+  margin-left: calc(var(--spacing) * 3);
+}
+
+.el-button,
+.el-button.is-round {
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+}
+
+.el-menu-item [class^='el-icon'] {
+  font-size: var(--el-font-size-large);
+  margin-right: var(--spacing);
+}
+
+.el-switch {
+  font-size: var(--el-font-size-base);
+  height: var(--el-component-size);
+  line-height: calc(var(--spacing) * 5);
+}
+
+.el-switch__core {
+  border-radius: calc(var(--spacing) * 2.5);
+  height: calc(var(--spacing) * 5);
+  min-width: calc(var(--spacing) * 10);
 }
