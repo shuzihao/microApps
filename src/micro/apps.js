@@ -13,24 +13,25 @@ const getUser = () => {
  * activeRule: 微应用触发的路由规则 - 触发路由规则后将加载该微应用
  */
 const apps = [
+  {
+    name: 'vue3-vite-app',
+    entry: '//localhost:7101',
+    container: '#frame',
+    activeRule: '/vue',
+    props: {
+      routerBase: '/vue',
+      userInfo: getUser(),
+    },
+  },
   // {
-  //   name: 'vue3-vite-app',
-  //   entry: '//localhost:7101',
+  //   name: 'police-app',
+  //   entry: 'https://localhost:8002',
   //   container: '#frame',
-  //   activeRule: '/vue',
+  //   activeRule: '/police',
   //   props: {
   //     userInfo: getUser(),
   //   },
   // },
-  {
-    name: 'police-app',
-    entry: 'https://localhost:8002',
-    container: '#frame',
-    activeRule: '/police',
-    props: {
-      userInfo: getUser(),
-    },
-  },
 ];
 
 export default apps;

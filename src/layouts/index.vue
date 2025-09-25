@@ -27,12 +27,12 @@
         </div>
       </el-header>
       <el-main>
-        <router-view v-show="$route.name !== 'Layout'" v-slot="{ Component, route }">
+        <router-view v-show="$route.name !== 'other'" v-slot="{ Component, route }">
           <transition name="fade" mode="out-in">
             <component :is="Component" :key="route.path" />
           </transition>
         </router-view>
-        <section v-show="$route.name === 'Layout'" id="frame" class="size-full"></section>
+        <section v-show="$route.name === 'other'" id="frame" class="size-full"></section>
       </el-main>
     </el-container>
     <!-- @change="handleSwitchChange"
@@ -51,21 +51,20 @@
 </template>
 <script setup>
   import zhCn from 'element-plus/es/locale/lang/zh-cn';
-  import { ref, computed } from 'vue';
+  import { ref, computed, onBeforeUnmount } from 'vue';
 
   import HyMenu from './menu/index.vue';
   import ChangeTheme from 'components/changeTheme/index.vue';
   import startQiankun from '@/micro';
   import { SwitchButton } from '@element-plus/icons-vue';
   import { ElMessageBox } from 'element-plus';
-  import { useRouter, useRoute } from 'vue-router';
+  import { useRouter } from 'vue-router';
   import { logout } from '@/api/login';
   import { Session } from '@/utils/storage';
 
   startQiankun();
 
   const router = useRouter();
-  const route = useRoute();
 
   const userInfo = Session.get('user-info');
 
@@ -90,6 +89,10 @@
         // 用户取消退出
       });
   };
+
+  onBeforeUnmount(() => {
+    console.log('hhhhh');
+  });
 </script>
 <style scoped>
   .fade-enter-active,
