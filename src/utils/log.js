@@ -1,6 +1,6 @@
 import { DateFormat } from '@/utils/common';
 
-export default class Logger {
+class Logger {
   constructor() {
     this.logs = [];
     this.maxLogs = 1000; // 最大日志条数
@@ -87,3 +87,6 @@ export default class Logger {
     return this.logs.length;
   }
 }
+
+const logger = new Logger();
+export default logger;

@@ -43,7 +43,7 @@ router.beforeEach((to, from, next) => {
   // if (window.__POWERED_BY_QIANKUN__) {
   //   console.log('子应用路由触发', to, from);
   // } else {
-  console.log('主应用路由触发', to);
+  // console.log('主应用路由触发', to);
   // }
   nProgress.configure({ showSpinner: false });
   nProgress.start();

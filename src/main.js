@@ -6,6 +6,7 @@ import App from './App.vue';
 import routes from './router';
 import axios from 'axios';
 import mitt from 'mitt';
+import pinia from './stores/index.js';
 
 const app = createApp(App);
 
@@ -23,5 +24,5 @@ axios
 
 function mountApp() {
   app.config.globalProperties.eventBus = mitt();
-  app.use(routes).use(ElementPlus).mount('#app');
+  app.use(routes).use(ElementPlus).use(pinia).mount('#app');
 }

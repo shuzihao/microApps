@@ -16,5 +16,22 @@
       "username": "xtxk",
       "credential": "whxtxk@123"
     }
-  ]
+  ],
+  "jitConfig": {
+    "hosts": {
+      "domain": "https://localhost:8001/api",
+      "muc": "https://localhost:8001/conference"
+    },
+
+    "bosh": "https://beta.meet.jit.si/http-bind",
+    "serviceUrl": "wss://localhost:8001/websocket",
+    "serviceUrl1": "https://localhost:8001/api/http-bind",
+    "clientNode": "http://jitsi.org/jitsimeet",
+    "websocketq": "wss://localhost:8001/api/xmpp-websocket",
+    "enableNoAudioDetection": true,
+    "enableAnalyticsLogging": true,
+    "enableNoisyMicDetection": true,
+    "disableThirdPartyRequests": false,
+    "channelLastN": -1
+  }
 }

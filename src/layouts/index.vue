@@ -51,18 +51,25 @@
 </template>
 <script setup>
   import zhCn from 'element-plus/es/locale/lang/zh-cn';
-  import { ref, computed, onBeforeUnmount } from 'vue';
-
+  import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
   import HyMenu from './menu/index.vue';
   import ChangeTheme from 'components/changeTheme/index.vue';
-  import startQiankun from '@/micro';
+  // import startQiankun from '@/micro'; startQiankun();
   import { SwitchButton } from '@element-plus/icons-vue';
   import { ElMessageBox } from 'element-plus';
   import { useRouter } from 'vue-router';
   import { logout } from '@/api/login';
   import { Session } from '@/utils/storage';
+  import { useMeetStore } from '@/lib-jitsi-meet/jitsiMeet';
 
-  startQiankun();
+  const socketStore = useMeetStore();
+  const { initLib, createConnection } = socketStore;
+
+  initLib();
+
+  onMounted(() => {
+    createConnection();
+  });
 
   const router = useRouter();
 
